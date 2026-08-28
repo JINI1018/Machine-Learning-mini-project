@@ -216,3 +216,13 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Node.js / EVORA web application
+webapp/node_modules/
+webapp/.next/
+webapp/.vinext/
+webapp/dist/
+webapp/.wrangler/
+webapp/coverage/
+webapp/.env*
+webapp/next-env.d.ts
