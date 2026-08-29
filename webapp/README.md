@@ -24,11 +24,13 @@
 
 ## 사용 기술
 
-- Next.js / React / TypeScript
+- Vinext / Vite 기반 Next.js 호환 앱
+- React / TypeScript
 - MapLibre GL + OpenStreetMap
 - OSRM Route API
 - Open-Meteo Weather API / Elevation API
 - 브라우저용 XGBoost JSON 추론기
+- OpenAI Sites 배포 설정
 
 ## 로컬 실행
 
@@ -48,6 +50,8 @@ pnpm build
 
 ```text
 webapp/
+├── .openai/
+│   └── hosting.json
 ├── app/
 │   ├── globals.css
 │   ├── layout.tsx
@@ -56,8 +60,12 @@ webapp/
 │   ├── route-planner.tsx
 │   └── xgb-model.json
 ├── public/
+│   ├── favicon.svg
+│   └── og.png
+├── next.config.ts
 ├── package.json
 ├── pnpm-lock.yaml
+├── tsconfig.json
 └── vite.config.ts
 ```
 

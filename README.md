@@ -13,12 +13,18 @@
 
 ```text
 .
-├── data/                          # 분석 데이터
-├── models/                        # 학습 완료 모델
+├── data/
+│   └── ev_energy_consumption.csv  # 분석 데이터 8,000건
+├── models/
+│   └── xgb_energy_consumption_pipeline.joblib  # 학습 완료 XGBoost 파이프라인
 ├── webapp/                        # EVORA 웹서비스
-├── ML_mini_project.ipynb          # 머신러닝 모델링 노트북
-├── ev_energy_efficiency_service_planning.ipynb
-├── pyproject.toml                 # Python 의존성
+│   ├── .openai/hosting.json       # Sites 배포 설정
+│   ├── app/                       # 화면, 경로 계획, 브라우저 추론 로직
+│   ├── public/                    # 파비콘과 공유 이미지
+│   ├── package.json
+│   └── pnpm-lock.yaml
+├── ev_energy_efficiency_service_planning.ipynb # 머신러닝 모델링 노트북
+├── pyproject.toml                 # Python 프로젝트 및 의존성
 └── uv.lock
 ```
 

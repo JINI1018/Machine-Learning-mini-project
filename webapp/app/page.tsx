@@ -196,7 +196,7 @@ export default function Home() {
                 <p>추천 운행 전략</p>
                 <h3>{goal === 'eco' ? '최대 절감 플랜' : goal === 'fast' ? '도착 시간 중심 플랜' : '균형 잡힌 에코 플랜'}</h3>
               </div>
-              <span className="confidence">신뢰도 높음</span>
+              <span className="confidence">테스트 R² 0.946</span>
             </div>
 
             <div className="goal-selector" aria-label="추천 목표">
@@ -234,8 +234,8 @@ export default function Home() {
           </article>
 
           <div className="notice-row">
-            <article><span>배터리 상태</span><strong>{conditions.battery >= 42 ? '점검 권장' : '정상 범위'}</strong><p>{conditions.battery}°C · 현재 입력 기준</p></article>
-            <article><span>타이어 공기압</span><strong>{conditions.tire < 2.3 || conditions.tire > 2.7 ? '확인 필요' : '적정 범위'}</strong><p>{conditions.tire.toFixed(1)}bar · 안전 기준 우선</p></article>
+            <article><span>배터리 온도</span><strong>현재 입력값</strong><p>{conditions.battery}°C · 제조사 기준 확인</p></article>
+            <article><span>타이어 공기압</span><strong>현재 입력값</strong><p>{conditions.tire.toFixed(1)}bar · 제조사 기준 확인</p></article>
           </div>
         </div>
       </section>
@@ -244,7 +244,7 @@ export default function Home() {
         <div className="model-intro">
           <p className="eyebrow">MODEL TRANSPARENCY</p>
           <h2>예측값의 근거도<br />함께 확인하세요.</h2>
-          <p>8,000건의 주행 기록으로 학습한 XGBoost 회귀 모델입니다. 추천은 데이터의 관측 범위와 안전 제약 안에서만 탐색합니다.</p>
+          <p>8,000개 데이터 샘플로 학습한 XGBoost 회귀 모델입니다. 추천은 데이터의 관측 범위 안에서 탐색합니다.</p>
         </div>
         <div className="importance-panel">
           <div className="importance-head"><h3>주요 영향 변수</h3><span>상대 중요도</span></div>

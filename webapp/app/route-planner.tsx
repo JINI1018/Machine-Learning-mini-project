@@ -195,8 +195,13 @@ export default function RoutePlanner({ initialPayload, onPlan }: Props) {
   useEffect(() => {
     const map = mapRef.current;
     const maplibregl = libraryRef.current;
-    if (!map || !maplibregl || !mapReady || !plan) return;
+    if (!map || !maplibregl || !mapReady) return;
     const source = map.getSource('evora-route') as GeoJSONSource | undefined;
+    if (!plan) {
+      if (map.getLayer('evora-route-line')) map.removeLayer('evora-route-line');
+      if (source) map.removeSource('evora-route');
+      return;
+    }
     const data = {
       type: 'Feature' as const,
       properties: {},
